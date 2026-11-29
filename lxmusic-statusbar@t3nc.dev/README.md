@@ -1,5 +1,10 @@
 # LX Music Statusbar
 
+[![GNOME Shell](https://img.shields.io/badge/GNOME%20Shell-45%20–%2050-blueviolet)](https://gnome.org)
+[![License: GPL-2.0](https://img.shields.io/badge/License-GPLv2%2B-blue)](LICENSE)
+[![LX Music](https://img.shields.io/badge/Powered%20by-LX%20Music%20Open%20API-green)](https://lx-music.org/)
+[![Releases](https://img.shields.io/github/downloads/t3nc/lxmusic-statusbar/latest/total)](https://github.com/t3nc/lxmusic-statusbar/releases)
+
 A GNOME Shell extension that shows the **current lyric line** of [LX Music](https://lx-music.org/) right in your top status bar.
 
 It reads the song state from LX Music's built-in **Open API** (a tiny local HTTP server) and polls it a few times a second, so the lyric in the panel stays in sync with what's playing.
@@ -26,15 +31,17 @@ It reads the song state from LX Music's built-in **Open API** (a tiny local HTTP
 
 ## Install
 
-### From a .tar.xz package
+### From a release package
+Grab the latest `.shell-extension.zip` from [Releases](https://github.com/t3nc/lxmusic-statusbar/releases):
 ```sh
-gnome-extensions install ./lxmusic-statusbar@t3nc.dev-10.tar.xz
+gnome-extensions install ./lxmusic-statusbar@t3nc.dev-10.shell-extension.zip
 gnome-extensions enable lxmusic-statusbar@t3nc.dev
 ```
 Then log out and back in (or reboot) so the shell loads it.
 
 ### From source
 ```sh
+git clone https://github.com/t3nc/lxmusic-statusbar
 mkdir -p ~/.local/share/gnome-shell/extensions
 cp -r lxmusic-statusbar@t3nc.dev ~/.local/share/gnome-shell/extensions/
 glib-compile-schemas ~/.local/share/gnome-shell/extensions/lxmusic-statusbar@t3nc.dev/schemas
@@ -60,8 +67,9 @@ Open it with **Extensions → LX Music Statusbar** (or `gnome-extensions prefs l
 
 ```sh
 gnome-extensions pack -f -o . lxmusic-statusbar@t3nc.dev
-# → ./lxmusic-statusbar@t3nc.dev-10.tar.xz
+# → ./lxmusic-statusbar@t3nc.dev-10.shell-extension.zip
 ```
+Attach that `.zip` to a GitHub [Release](https://github.com/t3nc/lxmusic-statusbar/releases) and people can install it straight from the link.
 
 ## License
 
