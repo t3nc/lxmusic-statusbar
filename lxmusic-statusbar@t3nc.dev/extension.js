@@ -185,7 +185,8 @@ class LXLyricIndicator extends PanelMenu.Button {
 
         // 面板加载时先隐藏：LX Music 未运行时不保留任何空占位。
         // 首次轮询拿到文本后由 _updateLabel() 自动恢复显示。
-        this.set_visible(false);
+        // 注意：本 shell 构建下 St.Widget 没有 set_visible()，用 hide()。
+        this.hide();
     }
 
     /**
@@ -359,8 +360,13 @@ class LXLyricIndicator extends PanelMenu.Button {
             // 歌词行真正变化时，触发一次淡入（“渐变跟随”）
             this._maybeStartFade();
         }
-        // 没有文字（停止/出错）时把整个按钮一起隐藏，避免留个空占位
-        this.set_visible(text.length > 0);
+        // 没有文字（停止/出错/LX 未运行）时把整个按钮一起隐藏，不留空占位。
+        // 注意：本 shell 构建下 St.Widget 没有 set_visible()，必须用
+        // show()/hide()（Clutter.Actor 暴露的可见性方法）。
+        if (text.length > 0)
+            this.show();
+        else
+            this.hide();
     }
 
     _stopTimer() {

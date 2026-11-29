@@ -1,6 +1,6 @@
 {
   "uuid": "lxmusic-statusbar@t3nc.dev",
-  "version": 11,
+  "version": 12,
   "name": "LX Music Statusbar",
   "description": "Show the current lyric line of LX Music in the top status bar (via the LX Music built-in Open API).",
   "shell-version": [
