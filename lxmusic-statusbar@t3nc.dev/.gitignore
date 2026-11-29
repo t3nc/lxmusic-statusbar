@@ -1,0 +1,8 @@
+# Generated / build artifacts
+schemas/*.compiled
+*.shell-extension.zip
+
+# OS / editor noise
+.DS_Store
+*.swp
+*~

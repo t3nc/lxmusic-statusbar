@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.lxmusic-statusbar"
+          path="/org/gnome/shell/extensions/lxmusic-statusbar/">
+
+    <key name="port" type="i">
+      <default>23330</default>
+      <range min="1024" max="65535"/>
+      <summary>LX Music Open API 端口</summary>
+      <description>LX Music Open API 的监听端口（默认 23330）。</description>
+    </key>
+
+    <key name="interval" type="d">
+      <default>0.5</default>
+      <range min="0.0" max="30"/>
+      <summary>轮询间隔（秒）</summary>
+      <description>
+        轮询 LX Music Open API 的间隔，单位秒。0 表示“最快”：
+        内部以最短节奏轮询（仍受 LX 响应时间自然限制，不会空转）。
+        越大越省 CPU，歌词跟声音越松；默认 0.5 秒。
+      </description>
+    </key>
+
+    <key name="show-paused" type="b">
+      <default>true</default>
+      <summary>暂停时显示歌曲信息</summary>
+      <description>
+        暂停时是否在状态栏显示曲名/歌手。设为 false 时暂停即隐藏状态栏文字。
+      </description>
+    </key>
+
+    <key name="position" type="s">
+      <default>'right'</default>
+      <summary>面板位置</summary>
+      <description>
+        状态栏文字在面板上的位置：
+        "far-left"（最左端）、"left"（靠左）、
+        "right"（靠右）、"far-right"（最右端）。
+      </description>
+    </key>
+
+    <key name="lyric-font-size" type="i">
+      <default>0</default>
+      <range min="0" max="40"/>
+      <summary>歌词字号</summary>
+      <description>
+        状态栏歌词的字号（像素）。0 表示跟随主题默认大小。
+      </description>
+    </key>
+
+    <key name="lyric-skin" type="s">
+      <default>'default'</default>
+      <summary>歌词配色皮肤</summary>
+      <description>
+        歌词文字的颜色主题：
+        "default"（跟随系统主题前景色）、"blue"、"pink"、
+        "green"、"amber"、"mono"（灰阶）。
+      </description>
+    </key>
+
+    <key name="lyric-fade" type="b">
+      <default>true</default>
+      <summary>歌词切换淡入</summary>
+      <description>
+        每换一句歌词时做一次短淡入（渐变跟随）。关闭则歌词直接切换。
+      </description>
+    </key>
+
+  </schema>
+</schemalist>

@@ -1,0 +1,16 @@
+/* LX Music Statusbar — 状态栏歌词样式 */
+
+/* 歌词盒子：让标签在面板高度里垂直、水平都居中 */
+.lxlyric-box {
+    padding-left: 0.4em;
+    padding-right: 0.4em;
+}
+
+.lxlyric-label {
+    color: @theme_fg_color;
+    opacity: 0.85;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    /* 轻微发光，让歌词在深/浅面板上都更清晰 */
+    text-shadow: 0 0 4px rgba(0, 0, 0, 0.25);
+}
