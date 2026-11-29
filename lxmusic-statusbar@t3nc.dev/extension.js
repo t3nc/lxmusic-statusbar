@@ -182,6 +182,10 @@ class LXLyricIndicator extends PanelMenu.Button {
         this._gradientStep = 0.0;
         this._curOpacity = 1.0;
         this._fadeId = 0;
+
+        // 面板加载时先隐藏：LX Music 未运行时不保留任何空占位。
+        // 首次轮询拿到文本后由 _updateLabel() 自动恢复显示。
+        this.set_visible(false);
     }
 
     /**
